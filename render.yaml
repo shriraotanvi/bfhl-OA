@@ -3,7 +3,6 @@ services:
   - type: web
     name: bfhl-backend
     env: node
-    repo: https://github.com/shriraotanvi/bfhl-OA
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
@@ -23,7 +22,6 @@ services:
   - type: web
     name: bfhl-frontend
     env: static
-    repo: https://github.com/shriraotanvi/bfhl-OA
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
