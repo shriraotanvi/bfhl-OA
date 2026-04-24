@@ -1,0 +1,36 @@
+services:
+  # Backend API Service
+  - type: web
+    name: bfhl-backend
+    env: node
+    repo: https://github.com/shriraotanvi/bfhl-OA
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: USER_ID
+        value: Tanvi_Shrirao_24122004
+      - key: EMAIL_ID
+        value: ts7647@srmist.edu.in
+      - key: ROLL_NUMBER
+        value: RA2311003011225
+
+  # Frontend Web Service
+  - type: web
+    name: bfhl-frontend
+    env: static
+    repo: https://github.com/shriraotanvi/bfhl-OA
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://bfhl-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
